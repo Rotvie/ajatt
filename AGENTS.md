@@ -32,7 +32,8 @@ are in `anki/scripts/`. The short version:
 3. **Dry-run first, printing every before/after pair.** Aggregate counts hide the errors that
    matter; a diff does not.
 4. **Verify after writing** by re-deriving the value from the note's own data, and confirm no
-   unintended field changed.
+   unintended field changed. `python3 anki/scripts/lint.py` checks every note against
+   `anki/reference/`; a new rule from a new pitfall goes there as one function, with a test.
 5. **Skip rather than guess.** A skipped note is a todo; a wrong write is damage.
 
 Three things that look like markup and are not:

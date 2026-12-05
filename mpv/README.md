@@ -7,23 +7,15 @@ and card creation straight out of playback via
 ## Install
 
 ```sh
-sh mpv/install.sh            # copies the config to ~/.config/mpv and fetches the scripts
+sh mpv/install.sh            # copies the config to ~/.config/mpv and fetches mpvacious
 ```
 
 `MPV_HOME=/other/dir sh mpv/install.sh` to target somewhere else.
 
-The script copies `mpv.conf`, `input.conf`, `script-opts/` and `scripts/`, then fetches the
-third-party scripts — nothing third-party is checked in here, so each project keeps its own
-licence:
-
-| Script | Upstream | Version |
-|---|---|---|
-| uosc — the UI | [tomasklaen/uosc](https://github.com/tomasklaen/uosc) | **4.6.0**, pinned; 5.x changed its layout and is untested here |
-| thumbfast — seekbar thumbnails | [po5/thumbfast](https://github.com/po5/thumbfast) | master |
-| autoload — queue the folder | [mpv](https://github.com/mpv-player/mpv/blob/master/TOOLS/lua/autoload.lua) | master |
-| recent — play history | [hacel/recent](https://github.com/hacel/recent) | master |
-| bookmarker — video bookmarks | [NurioHin/mpv-bookmarker](https://github.com/NurioHin/mpv-bookmarker) | master |
-| mpvacious — cards from playback | [Ajatt-Tools/mpvacious](https://github.com/Ajatt-Tools/mpvacious) | **v26.7.28.0**, pinned; config keys and bindings change between releases |
+The script copies `mpv.conf` and `script-opts/`, then fetches
+[mpvacious](https://github.com/Ajatt-Tools/mpvacious) **v26.7.28.0**, pinned because its config
+keys and bindings change between releases. Nothing third-party is checked in here, so it keeps
+its own licence. Everything else is stock mpv.
 
 Re-running the script **overwrites** `~/.config/mpv/script-opts/subs2srs.conf` with the one
 here. mpvacious needs `ffmpeg` only if `use_ffmpeg=yes`; by default mpv encodes the media.
@@ -31,16 +23,18 @@ here. mpvacious needs `ffmpeg` only if `use_ffmpeg=yes`; by default mpv encodes 
 ## What's here
 
 ```
-install.sh            copy config + fetch scripts
+install.sh            copy config + fetch mpvacious
 mpv.conf              player settings
-input.conf            key bindings (zoom, pan, rotate, bookmarks)
-script-opts/          per-script settings — subs2srs.conf is mpvacious
-scripts/              play-on-startup.lua — the one script that's mine
+script-opts/          subs2srs.conf — mpvacious
 ```
 
 `mpv.conf` sets the subtitle font to Kaiti SC (Chinese brush style, ships with macOS; some kanji take
-Chinese glyph forms — `Hiragino Kaku Gothic Pro` is the Japanese alternative) and
-points mpv at Homebrew's `yt-dlp`, so `mpv <YouTube URL>` streams.
+Chinese glyph forms — `Hiragino Kaku Gothic Pro` is the Japanese alternative),
+points mpv at Homebrew's `yt-dlp` so `mpv <YouTube URL>` streams, resumes where you stopped,
+and saves screenshots as PNG to `~/Downloads`.
+
+The live `subs2srs.conf` may be mpvacious's full default file; it must set the same values as
+the short one here, which lists only what differs or matters.
 
 ## mpvacious
 
@@ -82,17 +76,7 @@ not applied to timings set by hand in the menu.
 
 ## Key bindings
 
-From `input.conf`:
-
-| Key | Does |
-|---|---|
-| `Alt` `+` / `-` | Zoom in / out |
-| `Alt` `h` `j` `k` `l` | Pan |
-| `Tab` | Rotate 90° |
-| `b` / `B` | Bookmark menu / quick-save |
-| `ñ` | Recently-played menu — rebind in `script-opts/recent.conf` |
-
-mpvacious adds its own on top (v26.7.28.0, from its `main.lua`):
+Stock mpv bindings, plus mpvacious's (v26.7.28.0, from its `main.lua`):
 
 | Key | Does |
 |---|---|
@@ -103,6 +87,3 @@ mpvacious adds its own on top (v26.7.28.0, from its `main.lua`):
 | `Ctrl+t` | Toggle clipboard autocopy |
 | `Ctrl+c` | Copy the current line by hand |
 | `H` / `L` | Previous / next subtitle |
-
-mpvacious's `Alt+h` / `Alt+l` (seek and pause) are shadowed by the pan bindings in
-`input.conf`, which take priority over non-forced script bindings.

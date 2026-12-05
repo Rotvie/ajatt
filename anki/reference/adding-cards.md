@@ -62,7 +62,8 @@ assert after == before + 1                     # one note, one card
 punctuation slips past it. Also search before adding — `findNotes` with
 `"VocabKanji:報い"` — and tell the learner if the word is already carded.
 
-Then read it back with `notesInfo` and confirm every field holds what you sent. If the
+Then read it back with `notesInfo` and confirm every field holds what you sent, and run
+`python3 anki/scripts/lint.py --added 1`: it must report nothing for the new note. If the
 learner is watching, show them the card before adding — a wrong reading in `SentFurigana`
 is worse than no furigana.
 

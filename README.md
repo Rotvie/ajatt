@@ -92,7 +92,7 @@ Then set up Yomitan by hand — dictionaries, clipboard monitor, Anki field mapp
 
 ```sh
 mpv --version                                    # mpv sees the config dir
-mpv <any video>                                  # uosc UI appears at the bottom
+mpv <any video>                                  # plays with Japanese subtitles
 curl -s localhost:8765 -d '{"action":"version","version":6}'   # AnkiConnect answers
 ```
 

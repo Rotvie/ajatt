@@ -35,7 +35,7 @@ def headwords(vocabdef):
     for m in HEAD.findall(d):
         for h in re.split(r'[・／/]', m):
             h = RUBY.sub(r'\1', h)
-            h = re.sub(r'[△×（）()＝=‐-]', '', h).strip()
+            h = re.sub(r'[△▽×（）()＝=‐-]', '', h).strip()
             if h and CJK.search(h):
                 out.append(h)
     return out

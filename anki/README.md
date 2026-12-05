@@ -66,6 +66,7 @@ from any agent harness or on their own:
 |---|---|
 | `anki.py` | Minimal AnkiConnect client: read, update, `can_add`, `add_note` |
 | `snapshot.py` | Dump every field of every note before a bulk edit |
+| `lint.py` | Check notes against `reference/`: one rule per function, read-only. Tests in `test_lint.py` |
 | `furigana.py` | `align("目指す", "めざす")` → `目指[めざ]す` |
 | `pitchnum.py` | Derive the accent number from `VocabPitchPattern` |
 | `vocabdef.py` | Pull headword and reading out of a dictionary definition |
@@ -73,6 +74,7 @@ from any agent harness or on their own:
 
 ```sh
 python3 anki/scripts/snapshot.py ./backup   # run this before touching anything
+python3 anki/scripts/lint.py --added 1      # after adding cards; no flag = whole deck
 ```
 
 [`reference/pitfalls.md`](reference/pitfalls.md) is the list of ways bulk edits actually went
