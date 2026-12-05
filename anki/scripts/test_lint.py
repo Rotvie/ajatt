@@ -59,6 +59,9 @@ class Lint(unittest.TestCase):
     def test_alternative_readings_are_not_a_lemma_leak(self):
         self.assertEqual(run(dict(CLEAN, VocabFurigana="報[むく, ほう]い")), [])
 
+    def test_subtitle_pause_is_not_token_residue(self):
+        self.assertEqual(run(dict(CLEAN, SentKanji="これは 美穂いじめの<b>報い</b>なんじゃないのかな")), [])
+
     def test_duplicates_reported_on_both_notes(self):
         dupes = [line for line in run(CLEAN, dict(CLEAN, SentKanji=CLEAN["SentKanji"] + "ね",
                                                   SentFurigana=CLEAN["SentFurigana"] + "ね"))

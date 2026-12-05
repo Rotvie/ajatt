@@ -39,6 +39,9 @@ LEMMA_LEAK = re.compile(r"\[([^\]]*?,(?!\s)[^\]]*)\]")           # conventions.m
 EATEN_SPACE = re.compile(r"<(?:div|body|img|span|p|font)(?:style|src|class|alt)=", re.I)  # pitfalls.md
 JP = r"[぀-ヿ一-鿿々〆ヶー]"
 TOKEN_SPACE = re.compile(rf"(?<={JP}) +(?={JP})")
+# Subtitles use a space or two as a pause (眠いとか 愚図るとか); MeCab residue splits
+# every word (私たち を かばって くれた). From this many on, the spaces are residue.
+RESIDUE_MIN_SPACES = 3
 
 
 # ───────────────── text helpers ─────────────────
@@ -52,6 +55,10 @@ def text(value: str) -> str:
 def bare(value: str) -> str:
     """Text without ruby or any whitespace, for comparing a field with its furigana twin."""
     return re.sub(r"\s+", "", RUBY.sub("", text(value)))
+
+
+def token_residue(value: str) -> bool:
+    return len(TOKEN_SPACE.findall(text(value))) >= RESIDUE_MIN_SPACES
 
 
 def has_kanji(value: str) -> bool:
@@ -81,7 +88,7 @@ def sentence_is_plain(f):
     s = text(f.get("SentKanji", ""))
     if RUBY.search(s) or "<ruby" in f.get("SentKanji", ""):
         return "SentKanji has ruby; readings belong in SentFurigana"
-    if TOKEN_SPACE.search(s):
+    if token_residue(s):
         return "SentKanji has ASCII spaces between Japanese characters (tokenizer residue)"
     return None
 
