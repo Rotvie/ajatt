@@ -10,8 +10,8 @@ What an agent needs to turn a mined sentence into a note. Read
 |---|---|
 | The sentence, plain Japanese | The subtitle line, the text you were given |
 | The target word — **exactly one** unknown | The learner names it, or [you infer it](../../screenshot-mining/procedure.md#2-pick-the-target) from their level and the deck |
-| The word's dictionary form and reading | jpdb, Kotobank, or the dictionary app. Never guess a reading |
-| A monolingual definition | Same sources. Japanese only — no English glosses |
+| The word's dictionary form and reading | jpdb, Kotobank, or the dictionary app. Never guess a reading. If the entry only points to another form (課す → 課する), use the main form |
+| A monolingual definition | Same sources. Japanese only — no English glosses. From a script: `trafilatura -u "https://kotobank.jp/word/<word>"`, the word alone; it redirects to the entry, so never make up the number in the address |
 | Readings for the other kanji words in the sentence | Needed for `SentFurigana`. From the subtitle's furigana if it has any, otherwise look them up |
 | Image / audio | Optional. mpvacious captures these; by hand they're usually skipped. From a screenshot, see [`procedure.md`](../../screenshot-mining/procedure.md) |
 

@@ -8,7 +8,7 @@ resources for the Anki collection they feed. Read this before changing anything.
 | Path | What it is |
 |---|---|
 | `anki/note-types/sentence-mining-jp/` | The Anki note type. `install.py` creates or updates it via AnkiConnect. **Source of truth for the templates** — do not hand-edit them in the Anki GUI, edit the files and re-run the installer |
-| `anki/reference/` | How the deck is formatted and how to edit it safely — `fields`, `conventions`, `pitfalls`, `operations`. Read before touching note content |
+| `anki/reference/` | How the deck is formatted and how to edit it safely — `fields`, `conventions`, and `maintenance` for existing notes. Read before touching note content |
 | `anki/scripts/` | Plain Python over AnkiConnect. `snapshot.py` first, always |
 | `.claude/skills/sentence-mining-jp/` | Claude Code skill; a pointer into `anki/`, loads automatically inside this repo |
 | `anki/card-formulation/` | Policy for what makes a good card. Apply it before creating cards |
@@ -46,7 +46,7 @@ Three things that look like markup and are not:
   the pitch data. An HTML cleanup destroys it.
 - `漢字[かな]` furigana brackets — plain text, and load-bearing.
 - `X[a,b]` vs `X[a, b]` — differ by one space and mean different things. See
-  `anki/reference/conventions.md`.
+  `anki/reference/maintenance.md`.
 
 Adding or removing a note-type **field** is a schema change that forces a one-way full sync
 to AnkiWeb. Never do it without being asked.

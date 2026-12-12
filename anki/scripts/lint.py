@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lint Sentence Mining JP notes against anki/reference/ (fields, conventions, pitfalls).
+"""Lint Sentence Mining JP notes against anki/reference/ (fields, conventions, maintenance).
 
 Read-only. Each rule is one function registered with @rule: it gets a note's fields and
 returns a message, or None when the note passes. Adding a rule = adding one function.
@@ -35,8 +35,8 @@ UNIQUE = ("VocabKanji", "SentKanji")
 TAG = re.compile(r"<[^>]+>")
 BOLD = re.compile(r"<b>.*?</b>", re.S)
 RUBY = re.compile(r"\[[^\]]*\]")
-LEMMA_LEAK = re.compile(r"\[([^\]]*?,(?!\s)[^\]]*)\]")           # conventions.md
-EATEN_SPACE = re.compile(r"<(?:div|body|img|span|p|font)(?:style|src|class|alt)=", re.I)  # pitfalls.md
+LEMMA_LEAK = re.compile(r"\[([^\]]*?,(?!\s)[^\]]*)\]")           # maintenance.md
+EATEN_SPACE = re.compile(r"<(?:div|body|img|span|p|font)(?:style|src|class|alt)=", re.I)  # maintenance.md
 JP = r"[぀-ヿ一-鿿々〆ヶー]"
 TOKEN_SPACE = re.compile(rf"(?<={JP}) +(?={JP})")
 # Subtitles use a space or two as a pause (眠いとか 愚図るとか); MeCab residue splits

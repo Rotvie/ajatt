@@ -6,7 +6,8 @@ mine sentences out of it into Anki, review daily, repeat.
 Everything here is what I actually run, kept reproducible so it's useful to someone else.
 Take the parts you want — nothing depends on the rest.
 
-Background: [My journey learning Japanese](https://rotvie.github.io/blog/2025/my-journey-learning-japanese/).
+New to this? [What AJATT is, dictionaries and other tools](resources.md), and the story behind the
+setup: [My journey learning Japanese](https://rotvie.github.io/blog/2025/my-journey-learning-japanese/).
 
 > **Platform:** macOS.
 
@@ -26,13 +27,19 @@ Each folder has its own README with install paths and what the settings do.
 
 ## The loop
 
-```
-   watch / read            mine                  review
-   ──────────────  ───────────────────────  ──────────────
-   mpv + subs      Yomitan → Anki card      daily reps
-   yt-dlp          mpvacious → audio+image
-                           ↑
-                    card-formulation policy
+```mermaid
+flowchart LR
+  subgraph desk [At the desk]
+    W[mpv: watch] -->|subtitle| Y[Yomitan: word, definition]
+    W -->|sentence audio, frame| V[mpvacious]
+  end
+  subgraph phone [On the phone]
+    P[Screenshot of a paused video] --> C[Claude Code on the Mac]
+  end
+  Y --> A[(Anki)]
+  V --> A
+  C --> A
+  A --> R[Daily reviews]
 ```
 
 1. **Get material** — `yt-dlp` with subtitles, or stream straight into mpv.
@@ -48,15 +55,13 @@ the Mac finds the video, builds the card and syncs it back.
 
 ![The back of a card: furigana, pitch contour, accent number, definition, the frame mpvacious captured, and dictionary links](anki/note-types/sentence-mining-jp/screenshots/card-night.png)
 
-
 The one non-obvious rule is step 3's **i+1 gate**: a sentence with two or more unknown words
 becomes a leech. [`anki/card-formulation/`](anki/card-formulation/) is about why, and what else makes
 cards cheap or expensive to review — it's the difference between a collection you keep and
 one you abandon.
 
-[`anki/reference/`](anki/reference/) and [`anki/scripts/`](anki/scripts/) are the maintenance
-layer: a few thousand mined cards accumulate malformed furigana, stray HTML and half-filled
-fields, and fixing that by hand doesn't scale.
+A few thousand mined cards also accumulate malformed furigana, stray HTML and half-filled fields.
+[`anki/scripts/lint.py`](anki/README.md#scripts) finds them.
 
 ## Prerequisites
 
@@ -109,39 +114,10 @@ In Anki there should be a deck named **Sentence Mining JP**, and `Tools → Mana
 should list a note type of the same name with 13 fields and two card types. Playing a video in mpv and pressing `Ctrl+n` should create a card; adding a
 word from Yomitan's search page should get audio and a screenshot attached within ~2 s.
 
-## What is AJATT?
-
-A language-learning approach built on full immersion: surround yourself with Japanese, mine
-sentences from what you consume, and review them with spaced repetition. The details are
-adaptable; the immersion isn't.
-
-- [Tatsumoto's guide](https://tatsumoto.neocities.org/blog/table-of-contents.html) — the most
-  practical modern write-up, and where most of this tooling comes from
-- [Refold roadmap](https://refold.la/roadmap) — a structured, stage-by-stage version
-
-## Dictionaries
-
-Monolingual (JP→JP) dictionaries are the goal; JP→EN is the training wheel.
-
-[Dictionaries](https://www.monokakido.jp/en/dictionaries/app/index.html) (macOS / iOS) —
-大辞林, 大辞泉, 新明解 and the NHK accent dictionary in one app, searched together.
-[qolibri](https://github.com/ludios/qolibri) does the same for EPWING files.
-
-Online: [Kotobank](https://kotobank.jp) (大辞泉 and 日本国語大辞典) and [Jisho](https://jisho.org). For
-sentence mining specifically,
-[jpdb](https://jpdb.io) (pitch + definitions + examples) and
-[Massif](https://massif.la) (real usage) are the two I use most.
-
-## Other tools
-
-- [Textractor](https://github.com/Artikash/Textractor) — pull text out of visual novels
-- [subs2cia](https://github.com/dxing97/subs2cia) — condense audio for passive immersion
-- [VPNGate](https://www.vpngate.net/en/download.aspx) — reach region-locked Japanese content
-
 ## For agents
 
 [`AGENTS.md`](AGENTS.md) is the entry point — what's authoritative, the safe-edit workflow
-for the Anki collection, and what's still open. `CLAUDE.md` is a symlink to it. A Claude
+for the Anki collection. `CLAUDE.md` is a symlink to it. A Claude
 Code skill in `.claude/skills/` loads the deck's rules automatically; other harnesses read
 `AGENTS.md` and use the same scripts.
 

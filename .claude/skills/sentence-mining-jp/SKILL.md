@@ -17,8 +17,8 @@ A pointer, not a source. The rules live in the repository so they work from any 
 2. `anki/reference/adding-cards.md` — to create a note from a mined sentence.
 3. `screenshot-mining/procedure.md` — when what you were given is a screenshot.
 4. `anki/reference/fields.md` — **before writing any field.**
-5. `anki/reference/conventions.md` — furigana, pitch, the two bracket forms.
-6. `anki/reference/pitfalls.md` and `operations.md` — as needed.
+5. `anki/reference/conventions.md` — furigana and pitch.
+6. `anki/reference/maintenance.md` — only to edit notes that already exist.
 
 Scripts are plain Python in `anki/scripts/`:
 

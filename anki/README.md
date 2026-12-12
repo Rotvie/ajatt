@@ -11,9 +11,9 @@ anki/
 ├── reference/                       how the deck is formatted, and how to edit it safely
 │   ├── adding-cards.md              turning a mined sentence into a note
 │   ├── fields.md                    the 13 fields and their exact formats
-│   ├── conventions.md               furigana notation, pitch derivation, bracket forms
-│   ├── pitfalls.md                  failure modes, and the habits that catch them
-│   └── operations.md                backups, template edits, invariants
+│   ├── conventions.md               furigana notation and pitch
+│   └── maintenance.md               editing notes that already exist: failure modes, backups
+├── data/                            the pitch accent table, fetched
 └── scripts/                         plain Python helpers over AnkiConnect
 ```
 
@@ -43,17 +43,10 @@ repo do in bulk afterwards:
 3. Fetch the pitch table — one command, in [`data/`](data/). The scripts that add cards read it.
 4. Install [mpvacious](https://github.com/Ajatt-Tools/mpvacious) (`sh mpv/install.sh` does it
    and points it at this note type) and set up [Yomitan](../yomitan/) to fill the word fields.
-5. Read [`reference/conventions.md`](reference/conventions.md) before writing any script
-   that edits notes in bulk.
 
 AnkiConnect listens on `http://localhost:8765` and only works while Anki is running.
 
-## Editing the collection
-
-Before a bulk edit, follow the safe-edit steps in [`AGENTS.md`](../AGENTS.md): snapshot, dry
-run, verify. [`reference/pitfalls.md`](reference/pitfalls.md) lists what went wrong without them.
-
-### Scripts
+## Scripts
 
 `scripts/` holds plain Python over AnkiConnect — no MCP server, no bridge process, usable
 from any agent harness or on their own:
@@ -73,7 +66,7 @@ python3 anki/scripts/snapshot.py ./backup   # run this before touching anything
 python3 anki/scripts/lint.py --added 1      # after adding cards; no flag = whole deck
 ```
 
-### Data sources
+## Data sources
 
 | Source | Licence | For |
 |---|---|---|
@@ -82,8 +75,4 @@ python3 anki/scripts/lint.py --added 1      # after adding cards; no flag = whol
 
 Fetch instructions and attribution are in [`data/`](data/).
 
-Cross-check pattern-derived accents against the table: where they disagree, the stored
-pattern is usually the corrupt one.
-
-For card *formulation* — what makes a good card rather than how to write one — see
-[`card-formulation/`](card-formulation/). A Claude Code skill in `.claude/skills/` loads all of this automatically.
+Editing many notes at once? Read [`reference/maintenance.md`](reference/maintenance.md) first.
