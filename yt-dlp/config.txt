@@ -6,19 +6,22 @@
 # current working directory.
 
 -f bestvideo+bestaudio/best
+--merge-output-format mkv
 --no-mtime
 --embed-metadata
 --embed-thumbnail
 --embed-chapters
+
+# Subtitles: the uploader's when there are any, automatic ones otherwise.
+# Without --sub-langs, yt-dlp prefers English when a video has both.
+--write-subs
+--write-auto-subs
+--sub-langs "ja.*"
 --embed-subs
-# --sub-format srt
-# --convert-subs srt
 
 # Download location - edit this
 -P '~/Downloads'
 
--o '%(title)s.%(ext)s'
---windows-filenames
---write-subs
+-o '%(uploader)s/%(title)s [%(id)s].%(ext)s'
 --playlist-reverse
 --no-abort-on-error

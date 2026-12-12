@@ -28,7 +28,9 @@ mpvacious only attaches media to a recent card that has none.
 ## Setup
 
 1. Install the extension, open its settings.
-2. **Dictionaries** → import. Currently installed:
+2. **Dictionaries** → import. Yomitan ships with none; its
+   [dictionary page](https://yomitan.wiki/dictionaries/) lists where to get them. One
+   monolingual dictionary is enough to start. I use:
    - 三省堂国語辞典 第八版 — monolingual
    - 実用日本語表現辞典 — monolingual
    - *(no pitch accent dictionary yet — see below)*
@@ -40,7 +42,7 @@ mpvacious only attaches media to a recent card that has none.
 | Field | Yomitan marker | Output seen on real cards |
 |---|---|---|
 | `SentKanji` | `{cloze-prefix}<b>{cloze-body}</b>{cloze-suffix}` | ` この町に…<b>人畜無害</b>なヤツなんて` — ⚠ leading space from the subtitle |
-| `SentFurigana` | `{sentence-furigana}` | ⚠ see below |
+| `SentFurigana` | *(empty)* | Filled afterwards; [why](#known-gaps) |
 | `SentAudio` | *(empty)* | mpvacious: `[sound:…_20m10s292ms_20m13s921ms.ogg]` |
 | `VocabKanji` | `{expression}` | `人畜無害` |
 | `VocabFurigana` | `{furigana-plain}` | `人畜無害[じんちくむがい]` |
@@ -67,9 +69,8 @@ Key bindings and mpvacious settings: [`mpv/`](../mpv/).
 These new cards don't yet match the formats in
 [`anki/reference/fields.md`](../anki/reference/fields.md):
 
-- **`SentFurigana` is wrong.** `{sentence-furigana}` writes HTML `<ruby>` (not `漢字[かな]`)
-  and reads kanji in isolation: 町→ちょう, 人間→じんかん, 僕→しもべ. Leave the field empty
-  and fill it afterwards with a script or AJT Japanese, or fix readings by hand.
+- **`SentFurigana` stays empty.** Yomitan's `{sentence-furigana}` writes HTML `<ruby>` (not `漢字[かな]`)
+  and reads kanji in isolation: 町→ちょう, 人間→じんかん, 僕→しもべ. Fill it afterwards with a script or AJT Japanese, or fix readings by hand.
 - **Pitch fields empty** — no pitch accent dictionary imported. Once one is,
   check that `{pitch-accents}` output matches the overline-span format the card's colouring
   script and `anki/scripts/pitchnum.py` expect.

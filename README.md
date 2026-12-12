@@ -86,7 +86,11 @@ $EDITOR ~/.config/yt-dlp/config     # set the -P download path
 # ---- Anki ----
 # Install the add-ons listed in anki/README.md, restart Anki, leave it running:
 python3 anki/note-types/sentence-mining-jp/install.py           # dry run
-python3 anki/note-types/sentence-mining-jp/install.py --apply
+python3 anki/note-types/sentence-mining-jp/install.py --apply   # note type + deck
+
+# Pitch accent table, read by the scripts that add cards:
+curl -o anki/data/accents.txt \
+  https://raw.githubusercontent.com/mifunetoshiro/kanjium/master/data/source_files/raw/accents.txt
 ```
 
 Then set up Yomitan by hand — dictionaries, clipboard monitor, Anki field mapping — per
@@ -101,8 +105,8 @@ mpv <any video>                                  # plays with Japanese subtitles
 curl -s localhost:8765 -d '{"action":"version","version":6}'   # AnkiConnect answers
 ```
 
-In Anki, `Tools → Manage Note Types` should list **Sentence Mining JP** with 13 fields and
-two card types. Playing a video in mpv and pressing `Ctrl+n` should create a card; adding a
+In Anki there should be a deck named **Sentence Mining JP**, and `Tools → Manage Note Types`
+should list a note type of the same name with 13 fields and two card types. Playing a video in mpv and pressing `Ctrl+n` should create a card; adding a
 word from Yomitan's search page should get audio and a screenshot attached within ~2 s.
 
 ## What is AJATT?
@@ -123,7 +127,7 @@ Monolingual (JP→JP) dictionaries are the goal; JP→EN is the training wheel.
 大辞林, 大辞泉, 新明解 and the NHK accent dictionary in one app, searched together.
 [qolibri](https://github.com/ludios/qolibri) does the same for EPWING files.
 
-Online: [goo辞書](https://dictionary.goo.ne.jp) and [Jisho](https://jisho.org). For
+Online: [Kotobank](https://kotobank.jp) (大辞泉 and 日本国語大辞典) and [Jisho](https://jisho.org). For
 sentence mining specifically,
 [jpdb](https://jpdb.io) (pitch + definitions + examples) and
 [Massif](https://massif.la) (real usage) are the two I use most.

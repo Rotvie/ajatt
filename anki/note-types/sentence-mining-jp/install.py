@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create or update the "Sentence Mining JP" note type in Anki.
+"""Create or update the "Sentence Mining JP" note type in Anki, and its deck.
 
     python3 install.py              # show what would change
     python3 install.py --apply
@@ -53,6 +53,12 @@ def main():
     spec, css, tmpls = build()
     name = spec["name"]
     existing = anki("modelNames")
+
+    # Deck and note type share a name. mpvacious and the scripts expect both to exist.
+    if name not in anki("deckNames"):
+        print(f"deck '{name}' does not exist - it will be CREATED")
+        if args.apply:
+            anki("createDeck", deck=name)
 
     if name not in existing:
         print(f"'{name}' does not exist - it will be CREATED")

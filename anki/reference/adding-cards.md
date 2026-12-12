@@ -9,24 +9,24 @@ What an agent needs to turn a mined sentence into a note. Read
 | You need | Where it comes from |
 |---|---|
 | The sentence, plain Japanese | The subtitle line, the text you were given |
-| The target word — **exactly one** unknown | The learner says which; the i+1 gate is theirs to pass |
+| The target word — **exactly one** unknown | The learner names it, or [you infer it](../../screenshot-mining/procedure.md#2-pick-the-target) from their level and the deck |
 | The word's dictionary form and reading | jpdb, Kotobank, or the dictionary app. Never guess a reading |
 | A monolingual definition | Same sources. Japanese only — no English glosses |
 | Readings for the other kanji words in the sentence | Needed for `SentFurigana`. From the subtitle's furigana if it has any, otherwise look them up |
-| Image / audio | Optional. mpvacious captures these; by hand they're usually skipped |
+| Image / audio | Optional. mpvacious captures these; by hand they're usually skipped. From a screenshot, see [`procedure.md`](../../screenshot-mining/procedure.md) |
 
 ## Build the fields
 
 ```python
 import sys; sys.path.insert(0, "anki/scripts")
-from anki import add_note, can_add
+from anki import anki, add_note, can_add, sync
 from furigana import align
 from accentdb import AccentDB
 
 word, reading = "報い", "むくい"                  # dictionary form + reading, looked up
 sentence = "これは美穂いじめの報いなんじゃないのかな"
 
-acc, _ = AccentDB().lookup(word, reading)      # None if the table lacks it -> leave empty
+acc, _ = AccentDB().lookup(word, reading)      # needs anki/data/accents.txt; None -> leave empty
 
 fields = {
     "SentKanji":     sentence.replace(word, f"<b>{word}</b>", 1),
@@ -53,7 +53,7 @@ a pitch add-on), `VocabPitchNum` when the table has no entry, `SentAudio`, `Voca
 ```python
 assert can_add(fields)                         # duplicate check, on SentKanji
 before = len(anki("findCards", query='note:"Sentence Mining JP"'))
-nid = add_note(fields, tags=["mined"])
+nid = add_note(fields)
 after  = len(anki("findCards", query='note:"Sentence Mining JP"'))
 assert after == before + 1                     # one note, one card
 ```
@@ -63,9 +63,10 @@ punctuation slips past it. Also search before adding — `findNotes` with
 `"VocabKanji:報い"` — and tell the learner if the word is already carded.
 
 Then read it back with `notesInfo` and confirm every field holds what you sent, and run
-`python3 anki/scripts/lint.py --added 1`: it must report nothing for the new note. If the
-learner is watching, show them the card before adding — a wrong reading in `SentFurigana`
-is worse than no furigana.
+`python3 anki/scripts/lint.py --added 1`: it must report nothing for the new note. A wrong
+reading in `SentFurigana` is worse than no furigana.
+
+Last, call `sync()`. Until then the card exists only on this computer.
 
 ## Do not
 

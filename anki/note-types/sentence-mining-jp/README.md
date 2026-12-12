@@ -63,8 +63,8 @@ python3 install.py            # dry run - says what it would do
 python3 install.py --apply
 ```
 
-It creates the note type if missing, or updates the templates and styling if it already
-exists. `model.json` holds the field list and order; each template is its `.html` plus
+It creates the note type and the deck of the same name if missing, or updates the templates
+and styling if the note type already exists. `model.json` holds the field list and order; each template is its `.html` plus
 `shared.js` wrapped in a `<script>` tag, so the script lives in one plain file rather than
 four diverging copies embedded in HTML.
 
@@ -77,5 +77,6 @@ second card for every note.
 
 ### By hand
 
-Create a note type with the fields above in that order. For each of the four templates,
+Create a deck and a note type, both named `Sentence Mining JP`, with the fields above in that
+order. For each of the four templates,
 paste the `.html` file, then `shared.js` wrapped in `<script>…</script>` at the end.
