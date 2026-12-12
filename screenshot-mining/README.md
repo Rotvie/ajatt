@@ -9,17 +9,32 @@ audio, a clean frame, and a link back to the second it was said.
 |---|---|
 | ![A paused video with the title, the time and a Japanese subtitle visible](images/screenshot-in.png) | ![The back of the card: furigana, reading, definition, the same frame without player controls, and the source](images/card-out.png) |
 
-*Drawn example; the video does not exist. The card uses this repo's real template.*
+*Video: [本物の【漆黒】を作ってみた！！](https://www.youtube.com/watch?v=9ZeikIGIglo&t=224) by おーもり工房,
+[CC BY](https://support.google.com/youtube/answer/2797468), cropped and resized. The card is
+this repo's template. Nobody says this line, so it has no audio button.*
 
 It complements [`mpv/`](../mpv/) rather than replacing it. At the desk, mpvacious is faster.
 
 ## How it works
 
-```
- phone                      Mac (Claude Code, in this repo)                    phone
- ─────────────────────      ─────────────────────────────────────────────      ──────────
- pause → action button  →   read title, time, sentence → find the video    →   sync Anki
- → paste → send             → one unknown word? → audio + frame → Anki         → review
+```mermaid
+flowchart TB
+  subgraph iPhone
+    S[Pause, press the button] --> M[Paste in the Claude app]
+    Z[Anki: review]
+  end
+  subgraph Mac [Mac: Claude Code with the skill]
+    R[Read title, time, sentence] --> G{One unknown word?}
+    G -->|no| Q[Says why, or asks which word]
+    G -->|yes| F[yt-dlp: find the video]
+    F --> X[ffmpeg + whisper: audio and frame]
+    G -->|yes| D[Dictionary and pitch table]
+    X --> K[anki.py]
+    D --> K
+    K -->|AnkiConnect| A[(Anki)]
+  end
+  M -->|Remote Control| R
+  A -->|AnkiWeb sync| Z
 ```
 
 The title and the time in the screenshot are enough to find the video; no link needed. The
@@ -33,7 +48,7 @@ Do the [Quick start](../README.md#quick-start) first, at least the Anki part. Th
 **1. Tools**
 
 ```sh
-brew install yt-dlp ffmpeg imagemagick whisper-cpp jq
+brew install yt-dlp ffmpeg imagemagick whisper-cpp jq trafilatura
 mkdir -p ~/.cache/whisper.cpp
 curl -L -o ~/.cache/whisper.cpp/ggml-large-v3-turbo.bin \
   https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin   # ~1.6 GB
@@ -59,9 +74,15 @@ In the Shortcuts app, make a shortcut with three actions:
 
 1. `Take Screenshot`
 2. `Copy to Clipboard`
-3. `Open App` → Claude
+3. `Open App`, then tap `App` and pick Claude
 
-Assign it in Settings → Action Button → Shortcut. On an iPhone without that button, use
+<img src="images/shortcut.png" width="300" alt="The three actions in the Shortcuts app: Take screenshot, Copy Screenshot to clipboard, Open App">
+
+Assign it in Settings → Action Button: swipe to Shortcut and choose it.
+
+<img src="images/action-button.png" width="300" alt="The Action Button settings screen on the Shortcut page, with a Choose a Shortcut button">
+
+On an iPhone without that button, use
 Settings → Accessibility → Touch → Back Tap. If pasting the image does not work, replace
 action 2 with `Save to Photo Album` and attach it from there.
 

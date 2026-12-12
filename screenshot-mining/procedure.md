@@ -57,7 +57,8 @@ yt-dlp --ignore-config -f "bv[height<=720]" --download-sections "*$((T-5))-$((T+
 
 **Sentence.** Automatic captions mishear words (課して → 貸して). Trust the on-screen text for
 the spelling and the audio for what is said. When the two differ, the card takes what is
-said, so that the text matches the audio.
+said, so that the text matches the audio. Start and end where the on-screen line does; add a
+neighbouring clause only if the line makes no sense without it.
 
 **Audio.** Find the bounds, cut, then check the cut:
 
@@ -98,8 +99,13 @@ nid = add_note(fields)
 sync()                          # without this the card never reaches the phone
 ```
 
-Store the media before adding the note, so that no card points to a missing file. Before
+Name media files in lowercase ASCII with hyphens, as above: romaji for the word, no kana or
+kanji. Store the media before adding the note, so that no card points to a missing file. Before
 `sync()`, read the note back and run `lint.py --added 1`, as `adding-cards.md` says.
+
+If the deck had no notes before this one, ask whether it is new before you sync. A new deck is
+fine. If the learner expected cards there, it is the wrong profile or an emptied collection,
+and syncing could spread the loss to the phone.
 
 ## 6. Report
 
