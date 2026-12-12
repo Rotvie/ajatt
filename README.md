@@ -53,7 +53,12 @@ flowchart LR
 Away from the desk, step 3 is a [screenshot sent from the phone](screenshot-mining/): an agent on
 the Mac finds the video, builds the card and syncs it back.
 
-![The back of a card: furigana, pitch contour, accent number, definition, the frame mpvacious captured, and dictionary links](anki/note-types/sentence-mining-jp/screenshots/card-night.png)
+| At the desk | On the phone |
+|:---:|:---:|
+| <img src="anki/note-types/sentence-mining-jp/screenshots/card-night.png" width="580" alt="The back of a card on a computer in dark mode: furigana, accent number, definition, the video frame, dictionary links and the source"> | <img src="screenshot-mining/images/phone-night.png" width="230" alt="The same card at iPhone size"> |
+
+*One card at both sizes. Frame from [本物の【漆黒】を作ってみた！！](https://www.youtube.com/watch?v=9ZeikIGIglo&t=224)
+by おーもり工房, [CC BY](https://support.google.com/youtube/answer/2797468), resized.*
 
 The one non-obvious rule is step 3's **i+1 gate**: a sentence with two or more unknown words
 becomes a leech. [`anki/card-formulation/`](anki/card-formulation/) is about why, and what else makes
@@ -111,16 +116,19 @@ curl -s localhost:8765 -d '{"action":"version","version":6}'   # AnkiConnect ans
 ```
 
 In Anki there should be a deck named **Sentence Mining JP**, and `Tools → Manage Note Types`
-should list a note type of the same name with 13 fields and two card types. Playing a video in mpv and pressing `Ctrl+n` should create a card; adding a
-word from Yomitan's search page should get audio and a screenshot attached within ~2 s.
+should list a note type of the same name with 13 fields and two card types. Playing a video in
+mpv and pressing `Ctrl+n` should create a card; adding a word from Yomitan's search page should
+get audio and a screenshot attached within ~2 s.
 
 ## For agents
 
 [`AGENTS.md`](AGENTS.md) is the entry point — what's authoritative, the safe-edit workflow
-for the Anki collection. `CLAUDE.md` is a symlink to it. A Claude
-Code skill in `.claude/skills/` loads the deck's rules automatically; other harnesses read
-`AGENTS.md` and use the same scripts.
+for the Anki collection. `CLAUDE.md` is a symlink to it. A Claude Code skill in
+`.claude/skills/` loads the deck's rules automatically; other harnesses read `AGENTS.md` and
+use the same scripts.
 
 ## Licence
 
-[MIT](LICENSE).
+[MIT](LICENSE), except the [note type](anki/note-types/sentence-mining-jp/), which is
+[GPL-3.0](anki/note-types/sentence-mining-jp/LICENSE), and the video frames in the example
+images, which are CC BY as credited beside them.
