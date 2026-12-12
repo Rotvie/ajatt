@@ -15,7 +15,8 @@ setup: [My journey learning Japanese](https://rotvie.github.io/blog/2025/my-jour
 <img src="screenshot-mining/images/demo.webp" width="300" alt="Screen recording on an iPhone: a paused video, the screenshot pasted into Claude, the card being built, then the finished card in Anki">
 </p>
 
-*Mining from the phone: the screenshot is all you send, and the card took about 75 seconds. Video:
+*Mining from the phone: send the screenshot and go back to your video. That takes a few seconds; the
+agent builds the card on its own in the background, and it's there the next time you sync. Video:
 [本物の【漆黒】を作ってみた！！](https://www.youtube.com/watch?v=9ZeikIGIglo&t=37) by おーもり工房,
 [CC BY](https://support.google.com/youtube/answer/2797468), cut and captioned.
 [How it works](screenshot-mining/).*
