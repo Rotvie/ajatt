@@ -39,23 +39,19 @@ repo do in bulk afterwards:
 
 1. Install Anki, then AnkiConnect at minimum (Tools → Add-ons → Get Add-ons, paste the
    code from the link). Restart Anki.
-2. Create the note type — see [note-types/sentence-mining-jp/](note-types/sentence-mining-jp/).
-3. Install [mpvacious](https://github.com/Ajatt-Tools/mpvacious) (`sh mpv/install.sh` does it
+2. Create the note type and the deck — see [note-types/sentence-mining-jp/](note-types/sentence-mining-jp/).
+3. Fetch the pitch table — one command, in [`data/`](data/). The scripts that add cards read it.
+4. Install [mpvacious](https://github.com/Ajatt-Tools/mpvacious) (`sh mpv/install.sh` does it
    and points it at this note type) and set up [Yomitan](../yomitan/) to fill the word fields.
-4. Read [`reference/conventions.md`](reference/conventions.md) before writing any script
+5. Read [`reference/conventions.md`](reference/conventions.md) before writing any script
    that edits notes in bulk.
 
 AnkiConnect listens on `http://localhost:8765` and only works while Anki is running.
 
-## Working on the collection programmatically
+## Editing the collection
 
-`updateNoteFields` writes only the fields you pass, which makes targeted bulk edits safe.
-Two habits worth keeping:
-
-- **Snapshot every field of every note before a bulk edit.** It is what makes a bad pass
-  reversible field-by-field, and it costs a couple of MB.
-- **Dry-run first, printing every before/after pair.** Regexes over furigana and HTML go
-  wrong in ways that are obvious in a diff and invisible in aggregate counts.
+Before a bulk edit, follow the safe-edit steps in [`AGENTS.md`](../AGENTS.md): snapshot, dry
+run, verify. [`reference/pitfalls.md`](reference/pitfalls.md) lists what went wrong without them.
 
 ### Scripts
 
@@ -64,10 +60,9 @@ from any agent harness or on their own:
 
 | Script | Does |
 |---|---|
-| `anki.py` | Minimal AnkiConnect client: read, update, `can_add`, `add_note` |
+| `anki.py` | Minimal AnkiConnect client: read, update, `can_add`, `add_note`, `store_media`, `sync` |
 | `snapshot.py` | Dump every field of every note before a bulk edit |
 | `lint.py` | Check notes against `reference/`: one rule per function, read-only. Tests in `test_lint.py` |
-| `fix.py` | Repair what `lint.py` flags when the note itself holds the answer; dry run by default. Tests in `test_fix.py` |
 | `furigana.py` | `align("目指す", "めざす")` → `目指[めざ]す` |
 | `pitchnum.py` | Derive the accent number from `VocabPitchPattern` |
 | `vocabdef.py` | Pull headword and reading out of a dictionary definition |
@@ -76,11 +71,7 @@ from any agent harness or on their own:
 ```sh
 python3 anki/scripts/snapshot.py ./backup   # run this before touching anything
 python3 anki/scripts/lint.py --added 1      # after adding cards; no flag = whole deck
-python3 anki/scripts/fix.py                 # before/after of every repair; --apply snapshots, writes
 ```
-
-[`reference/pitfalls.md`](reference/pitfalls.md) is the list of ways bulk edits actually went
-wrong, and why the dry-run habit is worth keeping.
 
 ### Data sources
 

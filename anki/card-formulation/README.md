@@ -1,31 +1,35 @@
 # Card formulation
 
-Cards are cheap or expensive to review depending on how they're written, and the difference
-compounds over thousands of reps. This is the policy I formulate against, adapted from
-Piotr Woźniak's [Twenty Rules of Formulating Knowledge](https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge).
+Whether a sentence becomes a card, and what makes that card cheap to review. Adapted from
+Piotr Woźniak's [Twenty Rules of Formulating Knowledge](https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge)
+for Japanese and for an agent that writes the cards. *How* the fields are built is in
+[`../reference/adding-cards.md`](../reference/adding-cards.md).
 
-| File | What it is |
+## The i+1 gate
+
+**Exactly one unknown word per sentence.** With two or more, name them and let the learner
+choose; with none, there is nothing to card. Cards that never stick are usually blamed on long
+sentences. The real cause is several unknowns in one card.
+
+## Never split the sentence
+
+Woźniak's minimum information principle says to cut everything down to the smallest unit.
+For sentence cards that destroys what is being learned: collocation, register and particle
+nuance live in the sentence. The gate keeps the spirit of the rule, one question and one
+answer, without losing the context. So no splitting and no cloze.
+
+## Definitions are monolingual
+
+An English gloss trains translation, not reading. Once you can read a dictionary entry,
+English on a card is a step back.
+
+## Who decides what
+
+| Owner | Rules |
 |---|---|
-| [`card-formulation.md`](card-formulation.md) | The policy: which rules an agent can automate, which need a human, and the per-card-type table |
-| [`card-formulation.prompt.md`](card-formulation.prompt.md) | A prompt that applies it — drop into any agent session with AnkiConnect access |
+| **The agent enforces** | The i+1 gate, a monolingual definition, a source, the duplicate check |
+| **The learner decides** | Which word when there are several unknowns, personal associations, whether the card is worth keeping |
 
-## The two ideas worth stealing
-
-**Sort the rules by owner.** Woźniak's twenty rules don't all belong to an automated
-registrar. Some are hard gates a script can enforce (the i+1 gate, monolingual definition,
-source stamp, duplicate check); some are LLM rewrites (wording); and some — personalisation,
-emotional hooks — must stay with the learner, because an agent inventing them produces
-generic filler.
-
-**Japanese breaks the atomization rule.** The minimum information principle says split
-everything down to the smallest retrievable unit. For sentence cards that destroys the thing
-being learned: collocation, register and particle nuance live in the sentence. The fix isn't
-shorter cards, it's the **i+1 gate** — exactly one unknown word per sentence. Leeches come
-from multiple unknowns, not from length.
-
-See the per-card-type table in the policy for where each stance applies.
-
-## Related
-
-- [`../reference/conventions.md`](../reference/conventions.md) — *how* to format a
-  card once you know what to put on it
+An agent must not invent personal hooks or memories; they come out generic. It must not card
+something the learner says they do not understand: explain it first. It may point out a
+look-alike word already in the deck, but it cannot know which words you confuse.

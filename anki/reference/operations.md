@@ -22,44 +22,25 @@ a second card per note. Check before and after every template write:
 len(anki("findCards", query='note:"Sentence Mining JP"'))
 ```
 
-The note type and templates live in `anki/note-types/sentence-mining-jp/`; use its
-`install.py` rather than hand-editing templates in the Anki GUI.
-
 ## Backups
 
-Two kinds, both cheap. Take both before anything structural:
+Take the field snapshot before any bulk edit ([`AGENTS.md`](../../AGENTS.md)); it allows an
+exact revert, field by field. Before anything structural, also export the whole deck, with
+media and scheduling:
 
 ```python
-# 1. full deck package: media + scheduling, restorable via File > Import
 anki("exportPackage", deck="Sentence Mining JP",
      path="/absolute/path/deck-YYYY-MM-DD.apkg", includeSched=True)
 ```
 
-```bash
-# 2. field-level snapshot: enables exact per-field revert
-python3 scripts/snapshot.py ./backup
-```
+## Templates
 
-The `.apkg` restores everything but is coarse. The JSON snapshot is what you diff against
-to prove a pass only changed what it intended.
+Edit the files in the [note type](../note-types/sentence-mining-jp/) and run `install.py`.
+Template and CSS edits sync normally. Adding, removing or renaming a *field* is a schema
+change and forces a one-way full sync to AnkiWeb.
 
-## Editing the card templates
-
-```python
-anki("updateModelTemplates", model={"name": "Sentence Mining JP", "templates": {
-        "Recognition": {"Front": front_html, "Back": back_html},
-        "Production":  {"Front": front_html, "Back": back_html}}})
-anki("updateModelStyling",  model={"name": "Sentence Mining JP", "css": css})
-```
-
-Read the current ones first with `modelTemplates` / `modelStyling` and save them.
-
-**Template and CSS edits sync normally.** Adding, removing or renaming a *field* is a
-**schema change** and forces a one-way full sync to AnkiWeb — never do it casually.
-
-Anki silently ignores unknown template filters, so a stale filter such as
-`{{morphHighlight:…}}` fails invisibly rather than erroring. Do not assume a filter works
-because the card renders.
+Anki silently ignores unknown template filters, so a stale `{{morphHighlight:…}}` fails
+without an error. A card that renders does not prove that a filter works.
 
 ## Verifying a rendered card
 
