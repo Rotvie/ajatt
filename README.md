@@ -19,6 +19,7 @@ Background: [My journey learning Japanese](https://rotvie.github.io/blog/2025/my
 | [`yt-dlp/`](yt-dlp/) | Download material with Japanese subtitles intact |
 | [`mpv/`](mpv/) | Watch it, and mine cards straight out of playback |
 | [`yomitan/`](yomitan/) | Look words up — and fill word, definition, pitch on the card |
+| [`screenshot-mining/`](screenshot-mining/) | Mine from the phone: send a screenshot to Claude Code, get a card with audio and a clean frame |
 | [`anki/`](anki/) | Review — the note type, what makes a good card, formatting reference, and scripts for editing the collection safely |
 
 Each folder has its own README with install paths and what the settings do.
@@ -42,6 +43,9 @@ Each folder has its own README with install paths and what the settings do.
    screenshot and source a couple of seconds later.
 4. **Review** — daily, in Anki.
 
+Away from the desk, step 3 is a [screenshot sent from the phone](screenshot-mining/): an agent on
+the Mac finds the video, builds the card and syncs it back.
+
 ![The back of a card: furigana, pitch contour, accent number, definition, the frame mpvacious captured, and dictionary links](anki/note-types/sentence-mining-jp/screenshots/card-night.png)
 
 
@@ -63,6 +67,7 @@ fields, and fixing that by hand doesn't scale.
 | [Anki](https://apps.ankiweb.net/) | `brew install --cask anki` | Reviews |
 | [Yomitan](https://github.com/yomidevs/yomitan) | Chrome / Firefox extension (no Safari) | Lookups, and the word half of each card |
 | Python 3 | preinstalled | The note-type installer |
+| [Claude Code](https://code.claude.com/docs/en/overview) and a few more | see [`screenshot-mining/`](screenshot-mining/#setup) | Optional: mining from a screenshot |
 
 ## Quick start
 

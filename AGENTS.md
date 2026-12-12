@@ -13,6 +13,7 @@ resources for the Anki collection they feed. Read this before changing anything.
 | `.claude/skills/sentence-mining-jp/` | Claude Code skill; a pointer into `anki/`, loads automatically inside this repo |
 | `anki/card-formulation/` | Policy for what makes a good card. Apply it before creating cards |
 | `mpv/`, `yt-dlp/` | Tool configs. Plain dotfiles. `mpv/script-opts/subs2srs.conf` maps mpvacious onto the note type's fields |
+| `screenshot-mining/` | Phone screenshot → card. `README.md` is for the learner, `procedure.md` is what you follow |
 | `yomitan/` | Browser-side setup, done by hand: dictionaries and the Anki field mapping. Must stay consistent with `subs2srs.conf` — Yomitan leaves `SentAudio`, `Image`, `Source` empty for mpvacious |
 
 ## If you are adding cards
@@ -20,6 +21,9 @@ resources for the Anki collection they feed. Read this before changing anything.
 `anki/reference/adding-cards.md` — inputs, how each field is built, the duplicate check,
 and what to leave empty. `anki/card-formulation/` decides whether a sentence should be a
 card at all. Readings are looked up, never guessed.
+
+Given a screenshot, follow `screenshot-mining/procedure.md`: it finds the target word, the
+video, the audio and the frame, then hands over to `adding-cards.md`.
 
 ## If you are editing the Anki collection
 
@@ -50,6 +54,13 @@ to AnkiWeb. Never do it without being asked.
 A template change must not change the card count (notes + notes with `MakeProductionCard`
 set) — otherwise the `{{#MakeProductionCard}}` gate broke and Anki generated a second card
 per note.
+
+## If a rule here turns out wrong
+
+This repo describes a workflow in daily use. When a step fails, or the learner corrects a
+card, fix the file that owns the rule, here, in the same session, and say what changed. Do not
+keep the fix in a personal note or in another copy of the rule. Personal settings (level,
+paths, accounts, note ids) never go in this repo. Commit and push only when asked.
 
 ## If you are editing configs
 

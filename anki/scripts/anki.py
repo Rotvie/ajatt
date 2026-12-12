@@ -1,5 +1,6 @@
 """Minimal AnkiConnect client. Anki must be running."""
 import json, subprocess
+from pathlib import Path
 
 URL = "http://localhost:8765"
 NOTE_TYPE = "Sentence Mining JP"
@@ -50,3 +51,19 @@ def add_note(note_fields, tags=(), deck=DECK, note_type=NOTE_TYPE):
             "fields": note_fields, "tags": list(tags),
             "options": {"allowDuplicate": False}}
     return anki("addNote", note=note)
+
+
+def store_media(path, filename):
+    """Copy a local file into Anki's media folder. Returns the name to reference.
+    Refuses to replace a file that is already there."""
+    if anki("retrieveMediaFile", filename=filename):
+        raise ValueError(f"media already exists: {filename}")
+    stored = anki("storeMediaFile", filename=filename, path=str(Path(path).resolve()))
+    if not anki("retrieveMediaFile", filename=stored):
+        raise RuntimeError(f"media was not stored: {filename}")
+    return stored
+
+
+def sync():
+    """Sync with AnkiWeb, so new cards reach the learner's other devices."""
+    anki("sync")
