@@ -141,6 +141,8 @@ use the same scripts.
 [GPL-3.0](anki/note-types/sentence-mining-jp/LICENSE), and the video frames in the example
 images, which are CC BY.
 
-Credit for the frames: [本物の【漆黒】を作ってみた！！](https://www.youtube.com/watch?v=9ZeikIGIglo)
-by おーもり工房, [CC BY](https://support.google.com/youtube/answer/2797468). The demo is cut and
-captioned; the card images are resized.
+Credit for the video frames, all [CC BY](https://support.google.com/youtube/answer/2797468):
+
+- Demo: [本物の【漆黒】を作ってみた！！](https://www.youtube.com/watch?v=9ZeikIGIglo) by おーもり工房, cut and captioned.
+- Card images: [日本語インタビュー / 生徒さんに登場してもらっちゃいました](https://www.youtube.com/watch?v=8lTwoKl4Loc&t=437)
+  by peko peko vlog, resized.
