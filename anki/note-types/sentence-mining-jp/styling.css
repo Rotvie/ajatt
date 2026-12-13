@@ -140,6 +140,8 @@ header.tagbar .tag { border-radius: 0 0 3px 3px; }
 
 .definitions { margin-top: 10px; }
 .definitions ul, .definitions ol { list-style: none; display: inline; margin: 0; padding: 0; }
+/* Bold terms stand out by colour, not weight alone */
+.definitions b, .definitions strong { color: #6a3fa0; }
 
 .notes { margin-top: 10px; }
 .notes > .tag { vertical-align: bottom; }
@@ -224,6 +226,7 @@ footer > a:last-child:after { content: ""; width: 0; margin: 0; }
 .nightMode a.replay-button svg circle { fill: #ffffff; }
 .nightMode .replaybutton span svg { fill: #2f2f31; background: #ffffff; }
 .nightMode .jpsentence b, .nightMode .jpsentence strong { color: gray; }
+.nightMode .definitions b, .nightMode .definitions strong { color: #d0a8ff; }
 .nightMode .images img { filter: sepia(0%); }
 .nightMode .source, .nightMode .hint { color: #999999; }
 
