@@ -18,7 +18,9 @@ it in. Player controls may cover part of the line: complete it from the clean fr
 
 The target is the **one** word that is above the learner's level and not in the deck. If you
 do not know the level, ask once. Search the deck by dictionary form *and* by kanji, because a
-related card (飢える) changes how guessable a word (飢餓) is.
+related card (飢える) changes how guessable a word (飢餓) is. A kanji hit is not a word hit:
+a card for 漆黒 does not make 漆 (うるし) known. Count a word as known only when the word
+itself, with its reading, is in the deck or below the level.
 
 - **None:** no card. Say so.
 - **Two or more:** no card yet. Name them, say which you would card and why, and wait.
