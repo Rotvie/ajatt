@@ -73,6 +73,9 @@ ffmpeg -ss <start> -to <end> -i audio.webm -map 0:a:0 \
 
 - Whisper's times can be off by half a second. Cut in the silence around the sentence, with
   up to 0.3 s of padding.
+- Whisper drops fillers (こう, まあ, その, あの, えっと) unless prompted. Transcribe the sentence
+  with `--prompt "えーと、あの、まあ、こう、その、えー、"` and keep every filler it hears: the
+  card's text must match the audio.
 - Transcribe `clip.mp3` again. It must hold exactly the sentence. Mumbled speech may come out
   wrong at full speed; slow a copy down with `atempo=0.7` before deciding that the cut is bad.
 - If nobody says the line, leave `SentAudio` empty and write テロップ in `Source`.
