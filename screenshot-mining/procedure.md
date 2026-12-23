@@ -9,6 +9,10 @@ a field holds and how a note is added is in
 **Given only a word,** find a real sentence that uses it: in the video the learner is watching,
 or with a search. Then continue from step 2. Never invent a sentence.
 
+**Asked to choose the words,** take them from the captions of videos already mined, linked in
+the `Source` of the newest cards. Step 2 decides what counts as a target; skip sentences with
+two. Then continue from step 4, and say in the report that you chose them.
+
 ## 1. Read the screenshot
 
 Take the sentence, title, channel, time and duration. Flag text you cannot read; never fill
